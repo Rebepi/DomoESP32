@@ -1,0 +1,23 @@
+services:
+  domo-backend:
+    build: .
+    container_name: domoesp32_backend
+    environment:
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8000
+      - PUBLIC_URL=${PUBLIC_URL:-https://esp.rebepi.com}
+      - DATABASE_PATH=/app/data/domoesp32.db
+      - MODELS_DIR=/app/models
+      - FACE_COSINE_THRESHOLD=${FACE_COSINE_THRESHOLD:-0.363}
+      - FACE_SCORE_THRESHOLD=${FACE_SCORE_THRESHOLD:-0.75}
+      - CORS_ORIGINS=${CORS_ORIGINS:-*}
+    ports:
+      - "8000:8000"
+    volumes:
+      - domo_data:/app/data
+      - domo_models:/app/models
+    restart: unless-stopped
+
+volumes:
+  domo_data:
+  domo_models:
